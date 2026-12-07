@@ -8,7 +8,7 @@
 <meta property="og:site_name" content="Juhan & Harin's Wedding Invitation">
 <meta property="og:title" content="Juhan & Harin's Wedding Invitation">
 <meta property="og:description" content="18th December 2027, 5:30 PM · The Chapel at Nonhyeon · 6F, La Forêt Hall">
-<meta property="og:image" content="https://juhanharinwedding.netlify.app/assets/BOM00122.jpg">
+<meta property="og:image" content="https://juhanharinwedding.netlify.app/assets/BOM00122-1.jpg">
   
 <title>이주한 · 오하린 결혼합니다</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -367,8 +367,8 @@
   .teaser-env-back{position:relative; z-index:1;}
   .teaser-env-front{position:absolute; left:0; top:0; z-index:3; pointer-events:none; filter:drop-shadow(0 -3px 4px rgba(20,20,20,.28));}
   .teaser-names{font-family:'Cormorant Garamond', serif; font-size:18px; color:#59554B; margin:0 0 12px; font-weight:600;}
-  .teaser-date{font-size:13px; color:var(--ink); margin:0 0 5px; font-weight:500;}
-  .teaser-venue{font-size:10.5px; color:var(--ink-soft); margin:0; line-height:1.5;}
+  .teaser-date{font-family:var(--font-en); font-size:17px; color:var(--ink); margin:0 0 6px; font-weight:600;}
+  .teaser-venue{font-family:var(--font-en); font-size:15px; color:var(--ink-soft); margin:0; line-height:1.5; font-weight:600;}
   .teaser-names, .teaser-date, .teaser-venue{display:none;}
   .teaser-names.ko-inline, .teaser-date.ko-inline, .teaser-venue.ko-inline{display:block;}
   body.lang-en .teaser-names.ko-inline, body.lang-en .teaser-date.ko-inline, body.lang-en .teaser-venue.ko-inline{display:none;}
@@ -511,7 +511,95 @@
   .contact-emoji{font-size:15px; line-height:1;}
   .contact-divider{width:1px; height:30px; background:var(--line); flex-shrink:0;}
   .contact-link:active{opacity:.6;}
+
+  /* CONTACT 말풍선 */
+  .contact-section{z-index:5;}                       /* 말풍선이 아래 갤러리 위로 보이게 */
+  .contact-grid{position:relative;}
+  button.contact-link{background:none; border:0; font:inherit; cursor:pointer;}
+  .contact-pop{
+    position:absolute; top:100%; left:0; right:0; margin-top:10px; z-index:20;
+    background:#fff; border:1px solid var(--line); border-radius:14px;
+    padding:6px 16px; text-align:left;
+    box-shadow:0 10px 28px rgba(20,20,20,.14);
+    animation:sheetPop .18s ease;
+  }
+  .contact-pop[hidden]{display:none;}
+  .contact-pop::before{                               /* 말풍선 꼬리 */
+    content:''; position:absolute; top:-6px; width:10px; height:10px; margin-left:-5px;
+    background:#fff; border-left:1px solid var(--line); border-top:1px solid var(--line);
+    transform:rotate(45deg);
+  }
+  .pop-left::before{left:25%;}
+  .pop-right::before{left:75%;}
+  .contact-row{display:flex; align-items:center; gap:10px; padding:11px 0;}
+  .contact-row + .contact-row{border-top:1px solid var(--line);}
+  .contact-app{font-size:11.5px; color:var(--ink-soft); width:88px; flex:none; letter-spacing:.02em;}
+  body.lang-en .contact-app{font-size:14px;}
+  .contact-id{flex:1; min-width:0; font-size:14px; color:var(--ink); word-break:break-all; user-select:all; font-family:system-ui,-apple-system,sans-serif; letter-spacing:.01em;}
+  .contact-copy{background:none; border:0; padding:8px; cursor:pointer; color:var(--ink-soft); flex:none; line-height:0;}
+  .contact-copy svg{width:17px; height:17px; display:block;}
+  .contact-copy .i-check{display:none;}
+  .contact-copy.copied{color:var(--gold);}
+  .contact-copy.copied .i-copy{display:none;}
+  .contact-copy.copied .i-check{display:block;}
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]) .contact-pop,
+    :root:not([data-theme="light"]) .contact-pop::before{background:#232119;}
+  }
+  
+  /* NOTICE  */
+  .notice{padding-left:0; padding-right:0; --n-card:#F4F2EA; --n-ill:#8E8B7C;}
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]) .notice{--n-card:#262520; --n-ill:#A9A596;}
+  }
+  .nc{position:relative;}
+  .nc-track{position:relative; display:flex; gap:14px; padding:20px 8%; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; -webkit-overflow-scrolling:touch;}
+  .nc-track::-webkit-scrollbar{display:none;}
+  /* 테두리가 안 보이는 카드: 배경과 비슷한 색 + 가장자리 번짐 */
+  .nc-card{flex:none; width:84%; scroll-snap-align:center; background:var(--n-card); border-radius:18px; text-align:center; padding:34px 26px 38px;}
+  .nc-card .ill-box{width:112px; height:112px; margin:0 auto 6px;}
+  .nc-card h3{font-size:17px; font-weight:600; margin:0 0 10px;}
+  .nc-card p{font-size:13.5px; line-height:1.85; color:var(--ink-soft); margin:0;}
+  body.lang-en .nc-card h3{font-size:23px; font-style:italic;}
+  body.lang-en .nc-card p{font-size:17.5px; line-height:1.6;}
+  .en-only-card{display:none;}
+  body.lang-en .en-only-card{display:block;}
+  .nc-more{background:none; border:0; border-bottom:1px solid var(--gold); color:var(--gold); padding:2px 0; font-size:inherit; cursor:pointer;}
+  .nc-btn{position:absolute; top:50%; transform:translateY(-50%); z-index:3; width:34px; height:34px; padding:0; border-radius:50%; background:var(--bg); border:1px solid var(--line); box-shadow:0 3px 10px rgba(20,20,20,.1); color:var(--ink); cursor:pointer; display:flex; align-items:center; justify-content:center; transition:opacity .2s;}
+  .nc-btn svg{width:15px; height:15px; display:block;}
+  .nc-btn.prev{left:6px;} .nc-btn.next{right:6px;}
+  .nc-btn.off{opacity:0; pointer-events:none;}   /* 첫 카드는 "<" 숨김 · 마지막 카드는 ">" 숨김 */
+
+  /* 일러스트 (배경 없는 선 그림 + 금색 포인트) */
+  .notice .ill{overflow:visible;}
+  .notice .ill *{fill:none; stroke:var(--n-ill); stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round;}
+  .notice .ill .g{stroke:var(--gold);}
+  .notice .ill .f{fill:var(--gold); stroke:none;}
+  .notice .ill .a{transform-box:fill-box; transform-origin:50% 50%;}
+  @keyframes n-tw{0%,100%{opacity:.25; transform:scale(.8);} 50%{opacity:1; transform:scale(1.1);}}
+  @keyframes n-sway{0%,100%{transform:rotate(-4deg);} 50%{transform:rotate(4deg);}}
+  @keyframes n-fade{0%,100%{opacity:.15;} 30%,70%{opacity:1;}}
+  @keyframes n-draw{0%{stroke-dashoffset:100;} 60%,100%{stroke-dashoffset:0;}}
+  @keyframes n-fly{0%,100%{transform:translate(-5px,5px);} 50%{transform:translate(5px,-5px);}}
+  .notice .tw{animation:n-tw 2s ease-in-out infinite;} .notice .d1{animation-delay:.6s;} .notice .d2{animation-delay:1.2s;}
+  .notice .sway{animation:n-sway 3.4s ease-in-out infinite;} .notice .fr{animation:n-fade 3.6s infinite;}
+  .notice .draw{stroke-dasharray:100; animation:n-draw 4s ease-in-out infinite;} .notice .fly{animation:n-fly 3.2s ease-in-out infinite;}
+  @media (prefers-reduced-motion: reduce){ .notice .ill *{animation:none !important;} }
+  @keyframes n-blink{0%,76%,100%{opacity:0;} 82%,94%{opacity:1;}}
+  @keyframes n-pulse{0%,100%{opacity:.35;} 50%{opacity:1;}}
+  .notice .blink{animation:n-blink 3.6s infinite;}
+  .notice .pulse{animation:n-pulse 2.4s ease-in-out infinite;}
+  .notice .ill .soft{opacity:.5;}
+
+  /* 안내 오버레이 안쪽 */
+  .info-body{width:100%; max-width:420px; margin:0 auto;}
+  .info-body p{font-size:17.5px; line-height:1.75; color:rgba(243,241,234,.9); margin:0 0 18px;}
+  .info-tour{margin-top:28px; padding:20px 18px 22px; border:1px solid var(--night-line); border-radius:16px; background:rgba(255,255,255,.04); text-align:center;}
+  .info-tour p{margin-bottom:16px;}
+  .info-contact{background:none; border:1px solid var(--gold); color:var(--gold); border-radius:999px; padding:11px 28px; font-size:16px; cursor:pointer;}
+
 </style>
+
 <script>
 (function(){
   try{
@@ -596,12 +684,12 @@
       <img src="assets/BOM00261-1.jpg" class="hero-img" style="object-position: 75% center;" alt="Opening-261">
     </div>
     <div class="hero-slide" data-idx="2">
-      <img src="assets/BOM00543.jpg" class="hero-img" style="object-position: center center;" alt="Opening-543">
+      <img src="assets/BOM00543-1.jpg" class="hero-img" style="object-position: center center;" alt="Opening-543">
     </div>
     <div class="hero-overlay"></div>
     
     <div class="cover-layer" id="coverLayer">
-      <img src="assets/BOM00122.jpg" class="cover-photo" style="object-fit:cover;" alt="Cover-122">
+      <img src="assets/BOM00122-1.jpg" class="cover-photo" style="object-fit:cover;" alt="Cover-122">
       <div class="cover-overlay"></div>
       <div class="cover-content">
         <div class="cover-names">
@@ -734,31 +822,69 @@
 
   
   <!-- ============ CONTACT ============ -->
-  <section class="contact-section center">
+  <section class="contact-section center" id="contact">
     <div class="section-heading">
       <span class="heading-line"></span>
-      <span class="heading-label">CONTACT</span>
+      <span class="heading-label">Contact</span>
       <span class="heading-line"></span>
     </div>
 
     <div class="contact-grid">
-      <a class="contact-link" href="http://qr.kakao.com/talk/wJmseh_Ol92fcOawYWbBKm7MlKQ-" target="_blank" rel="noopener noreferrer" aria-label="주한에게 연락하기">
+      <button type="button" class="contact-link" data-pop="popJuhan" aria-expanded="false" aria-label="주한 연락처 보기">
         <span class="contact-name">
-          <span class="ko-inline">주한</span>
-          <span class="en-inline">Juhan</span>
+          <span class="ko-inline">주한</span><span class="en-inline">Juhan</span>
           <span class="contact-emoji">💬</span>
         </span>
-      </a>
+      </button>
 
       <div class="contact-divider"></div>
 
-      <a class="contact-link" href="http://qr.kakao.com/talk/.gSGLg9K6uPrXBAYPXkSd91HSd0-" target="_blank" rel="noopener noreferrer" aria-label="하린에게 연락하기">
+      <button type="button" class="contact-link" data-pop="popHarin" aria-expanded="false" aria-label="하린 연락처 보기">
         <span class="contact-name">
-          <span class="ko-inline">하린</span>
-          <span class="en-inline">Harin</span>
+          <span class="ko-inline">하린</span><span class="en-inline">Harin</span>
           <span class="contact-emoji">💬</span>
         </span>
-      </a>
+      </button>
+
+      <!-- 주한 말풍선 -->
+      <div class="contact-pop pop-left" id="popJuhan" hidden>
+        <div class="contact-row">
+          <span class="contact-app"><span class="ko-inline">카카오톡 ID</span><span class="en-inline">KakaoTalk ID</span></span>
+          <span class="contact-id">juju9898</span>
+          <button type="button" class="contact-copy" onclick="copyAccountIcon(this, this.previousElementSibling.textContent.trim())" aria-label="복사 · Copy">
+            <svg class="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+            <svg class="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          </button>
+        </div>
+        <div class="contact-row">
+          <span class="contact-app"><span class="ko-inline">모바일</span><span class="en-inline">Phone</span></span>
+          <span class="contact-id">+64211896295</span>
+          <button type="button" class="contact-copy" onclick="copyAccountIcon(this, this.previousElementSibling.textContent.trim())" aria-label="복사 · Copy">
+            <svg class="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+            <svg class="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- 하린 말풍선 -->
+      <div class="contact-pop pop-right" id="popHarin" hidden>
+        <div class="contact-row">
+          <span class="contact-app"><span class="ko-inline">카카오톡 ID</span><span class="en-inline">KakaoTalk ID</span></span>
+          <span class="contact-id">harin41</span>
+          <button type="button" class="contact-copy" onclick="copyAccountIcon(this, this.previousElementSibling.textContent.trim())" aria-label="복사 · Copy">
+            <svg class="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+            <svg class="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          </button>
+        </div>
+        <div class="contact-row">
+          <span class="contact-app"><span class="ko-inline">모바일</span><span class="en-inline">Phone</span></span>
+          <span class="contact-id">+821042237505</span>
+          <button type="button" class="contact-copy" onclick="copyAccountIcon(this, this.previousElementSibling.textContent.trim())" aria-label="복사 · Copy">
+            <svg class="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+            <svg class="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          </button>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -781,7 +907,7 @@
         <div class="g-item"><img src="assets/BOM00344-1.jpg" data-full="assets/BOM00344-1.jpg" loading="lazy" alt="Hanbok-344"></div>
         <div class="g-item"><img src="assets/BOM00386-1.jpg" data-full="assets/BOM00386-1.jpg" loading="lazy" alt="Hanbok-386"></div>
         <div class="g-item"><img src="assets/BOM00415.JPEG" data-full="assets/BOM00415.JPEG" loading="lazy" alt="Hanbok-415"></div>
-        <div class="g-item"><img src="assets/BOM00429.jpg" data-full="assets/BOM00429.jpg" loading="lazy" alt="Hanbok-429"></div>
+        <div class="g-item"><img src="assets/BOM00429-1.jpg" data-full="assets/BOM00429-1.jpg" loading="lazy" alt="Hanbok-429"></div>
         <!-- 더보기 사진 -->
         <div class="g-item g-extra"><img src="assets/BOM00557-1.jpg" data-full="assets/BOM00557-1.jpg" loading="lazy" alt="White-557"></div>
         <div class="g-item g-extra"><img src="assets/BOM00583-1.jpg" data-full="assets/BOM00583-1.jpg" loading="lazy" alt="White-583"></div>
@@ -792,12 +918,12 @@
         <div class="g-item g-extra"><img src="assets/BOM00742-1.jpg" data-full="assets/BOM00742-1.jpg" loading="lazy" alt="White-742"></div>
         <div class="g-item g-extra"><img src="assets/BOM00767-1.jpg" data-full="assets/BOM00767-1.jpg" loading="lazy" alt="White-767"></div>
         <div class="g-item g-extra"><img src="assets/BOM00827.jpg" data-full="assets/BOM00827.jpg" loading="lazy" alt="White-827"></div>
-        <div class="g-item g-extra"><img src="assets/0602_6.jpg" data-full="assets/0602_6.jpg" loading="lazy" alt="Self-6"></div>
-        <div class="g-item g-extra"><img src="assets/0602_9.jpg" data-full="assets/0602_9.jpg" loading="lazy" alt="Self-9"></div>
-        <div class="g-item g-extra"><img src="assets/0602_10.jpg" data-full="assets/0602_10.jpg" loading="lazy" alt="Self-10"></div>
-        <div class="g-item g-extra"><img src="assets/0602_14.jpg" data-full="assets/0602_14.jpg" loading="lazy" alt="Self-14"></div>
-        <div class="g-item g-extra"><img src="assets/0602_20.jpg" data-full="assets/0602_20.jpg" loading="lazy" alt="Self-20"></div>
-        <div class="g-item g-extra"><img src="assets/0602_26.jpg" data-full="assets/00602_26.jpg" loading="lazy" alt="Self-26"></div>
+        <div class="g-item g-extra"><img src="assets/0602_6.jpeg" data-full="assets/0602_6.jpeg" loading="lazy" alt="Self-6"></div>
+        <div class="g-item g-extra"><img src="assets/0602_9.jpeg" data-full="assets/0602_9.jpeg" loading="lazy" alt="Self-9"></div>
+        <div class="g-item g-extra"><img src="assets/0602_10.jpeg" data-full="assets/0602_10.jpeg" loading="lazy" alt="Self-10"></div>
+        <div class="g-item g-extra"><img src="assets/0602_14.jpeg" data-full="assets/0602_14.jpeg" loading="lazy" alt="Self-14"></div>
+        <div class="g-item g-extra"><img src="assets/0602_20.jpeg" data-full="assets/0602_20.jpeg" loading="lazy" alt="Self-20"></div>
+        <div class="g-item g-extra"><img src="assets/0602_26.jpeg" data-full="assets/0602_26.jpeg" loading="lazy" alt="Self-26"></div>
       </div>
       <div class="gallery-fade" id="galleryFade"></div>
     </div>
@@ -856,7 +982,7 @@
       <p class="venue-addr en-block">549 Nonhyeon-ro, Gangnam-gu, Seoul<br>(Yeoksam-dong, Y Tower) <br> 02-562-1121</p>
     </div>
     
-    <img class="yakdo ko-inline" src="assets/direction_kr.jpeg" alt="오시는 길 약도">
+    <img class="yakdo ko-inline" src="assets/direction_kr-1.jpeg" alt="오시는 길 약도">
     <img class="yakdo en-inline" src="assets/direction_en.jpeg" alt="Map">
 
     <div class="map-btns">
@@ -895,6 +1021,81 @@
           <b class="en-block">By Car / Parking</b>
           <p class="ko-inline">내비게이션 '더채플앳논현' 검색 · 건물 앞 발렛파킹 안내<br>예식 후 주차장까지 셔틀버스 운행</p>
           <p class="en-inline">Search "The Chapel at Nonhyeon" in your navigation app <br>Valet parking available at the entrance<br>A shuttle bus runs to the parking area after the ceremony</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ NOTICE ============ -->
+  <section class="pad-sm notice">
+    <div class="section-heading">
+      <span class="heading-line"></span>
+      <span class="heading-label">Notice</span>
+      <span class="heading-line"></span>
+    </div>
+
+    <div class="nc" id="noticeCarousel">
+      <button type="button" class="nc-btn prev off" aria-label="이전 · Previous">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 5 8 12 15 19"/></svg>
+      </button>
+
+      <div class="nc-track">
+        <!-- 1. 식사 안내 -->
+        <div class="nc-card">
+          <div class="ill-box"><svg class="ill" viewBox="0 0 120 120"><circle cx="60" cy="64" r="26"/><circle cx="60" cy="64" r="16"/><path d="M20 38v13a5 5 0 0 0 10 0V38M25 56v32"/><path d="M96 38c-7 7-7 22-7 32h7zM96 72v16"/><path class="f tw a" d="M60 55l2.4 6.6 6.6 2.4-6.6 2.4L60 73l-2.4-6.6L51 64l6.6-2.4z"/></svg></div>
+          <h3 class="ko-block">식사 안내</h3><h3 class="en-block">Meal</h3>
+          <p class="ko-block">예식 후 식사가 준비되어 있어요.<br>알레르기가 있으시면 RSVP에 남겨 주세요.</p>
+          <p class="en-block">A meal will be served after the ceremony.<br>Please let us know of any dietary needs in the RSVP.</p>
+        </div>
+
+        <!-- 2. 포토부스 -->
+        <div class="nc-card">
+          <div class="ill-box"><svg class="ill" viewBox="0 0 120 120"><polygon points="48,4 72,4 80,14 72,24 48,24 40,14"/><polygon class="soft" points="51,8 69,8 75,14 69,20 51,20 45,14"/><g class="g blink"><path d="M88 4l-3 5M94 11l-5 2M92 0l-2 5"/></g><path d="M54 24h12v6H54z"/><rect x="32" y="30" width="56" height="56" rx="3"/><rect class="soft" x="37" y="35" width="46" height="46" rx="2"/><circle class="g pulse" cx="60" cy="58" r="20"/><circle cx="60" cy="58" r="15"/><circle cx="60" cy="58" r="9"/><circle class="f" cx="60" cy="58" r="3.5"/><path class="g tw a" d="M51 51a11 11 0 0 1 7-4"/><circle class="f pulse a" cx="44" cy="41" r="1.8"/><path d="M54 86v5h12v-5M60 91L38 114M60 91L82 114M60 91v23"/></svg></div>
+          <h3 class="ko-block">포토부스</h3><h3 class="en-block">Photo Booth</h3>
+          <p class="ko-block">예식 당일 포토부스가 준비되어 있어요.<br>편하게 즐기시고 사진도 가져가세요.</p>
+          <p class="en-block">A photo booth will be waiting for you on the day.<br>Have fun, and take a few photos home!</p>
+        </div>
+
+        <!-- 3. Pre-Wedding Party -->
+        <div class="nc-card">
+          <div class="ill-box"><svg class="ill" viewBox="0 0 120 120"><g class="a sway" style="transform-origin:50% 0"><path d="M8 28c26 20 78 20 104 0"/><path class="f" style="opacity:.75" d="M22 38h12l-6 15z"/><path d="M44 46h12l-6 15z"/><path class="f" style="opacity:.75" d="M64 46h12l-6 15z"/><path d="M86 38h12l-6 15z"/></g><path class="g tw a" d="M60 84v12M54 90h12"/><path class="g tw d1 a" d="M28 82v8M24 86h8"/><path class="g tw d2 a" d="M92 80v8M88 84h8"/></svg></div>
+          <h3>Pre-Wedding Party</h3>
+          <p class="ko-block">친구들과 함께하는 작은 모임을 준비했어요.<br>관심 있으시면 RSVP에서 알려 주세요.</p>
+          <p class="en-block">We’re hosting a small get-together for our friends.<br>If you’d like to join, let us know in the RSVP.</p>
+        </div>
+
+        <!-- 4. 영문 전용: 먼 곳에서 오시는 분들 -->
+        <div class="nc-card en-only-card">
+          <div class="ill-box"><svg class="ill" viewBox="0 0 120 120"><rect x="30" y="56" width="60" height="42" rx="7"/><path d="M48 56v-9a4 4 0 0 1 4-4h16a4 4 0 0 1 4 4v9M46 56v42M74 56v42"/><path class="g draw" pathLength="100" d="M18 44c12-16 28-20 44-12"/><g class="a fly"><path class="g" d="M74 30l22-9-7 22-6-8z"/></g></svg></div>
+          <h3>If you are travelling from afar</h3>
+          <p><button type="button" class="nc-more" onclick="openInfo()">Please click here for more information</button></p>
+        </div>
+      </div>
+
+      <button type="button" class="nc-btn next" aria-label="다음 · Next">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 5 16 12 9 19"/></svg>
+      </button>
+    </div>
+
+    <!-- ============ 먼 곳에서 오시는 분들 안내 오버레이 ============ -->
+    <div class="registry-overlay" id="infoOverlay">
+      <button type="button" class="registry-close" onclick="closeInfo()">×</button>
+      <div class="registry-title" style="font-size:28px; text-align:center;">
+        <span class="rl"></span><span>If you are travelling from afar</span><span class="rl"></span>
+      </div>
+
+      <div class="info-body">
+        <p>For those of you traveling from abroad, or who may not be familiar with Korean weddings, here's a little something we'd like you to know.</p>
+        <p>Korean weddings are generally much shorter than weddings in many other countries. The ceremony itself usually lasts around 30 minutes, and including group photos and the reception meal, the entire event is typically over within about two hours.</p>
+        <p>That's why we've decided to host a Pre-Wedding Party — a chance for us to spend more quality time with you, share some special moments, and celebrate together before the big day.</p>
+        <p>We completely understand that traveling all the way to Korea can be a lot to ask, so please don't feel any pressure to attend. We simply wanted to share this special moment with you because you're among the dearest friends we'd love to share life's milestones with.</p>
+        <p>But if you do decide to make the trip, we would be truly grateful for the effort and time it takes to be here with us. We'd also recommend making a little holiday out of it — perhaps exploring more of Korea or even taking a short trip to Japan while you're here!</p>
+
+        <div class="info-tour">
+          <p>A Little Something for Our Overseas Guests</p>
+          <p>While we may not be able to arrange much for those traveling from afar, our dear friend Eli has kindly offered to take you on a complimentary tour of Seoul, where you can experience a little of Korean culture and explore the city like a local.</p>
+          <p>We hope this makes your trip even more special!</p>
+          <button type="button" class="info-contact" onclick="contactHarin()">Contact Harin</button>
         </div>
       </div>
     </div>
@@ -1195,10 +1396,10 @@
         <div class="teaser-card">
           <p class="teaser-names ko-inline">이주한 · 오하린</p>
           <p class="teaser-names en-inline">Juhan &amp; Harin</p>
-          <p class="teaser-date ko-inline">2027.12.18 (토) 오후 5시 30분</p>
-          <p class="teaser-date en-inline">2027.Dec.18 (SAT) 5:30PM</p>
-          <p class="teaser-venue ko-inline">더채플앳논현 · 6층 라포레홀</p>
-          <p class="teaser-venue en-inline">The Chapel at Nonhyeon<br>6F, La Forêt Hall</p>
+          <p class="teaser-date ko-inline">2027.12.18 (토)</p>
+          <p class="teaser-date en-inline">18th Dec 2027 (SAT)</p>
+          <p class="teaser-venue ko-inline">오후 5시 30분</p>
+          <p class="teaser-venue en-inline">5:30PM</p>
         </div>
         <div class="teaser-env">
           <!-- 뒷면: 봉투 안쪽 + 열린 뚜껑 (카드보다 뒤) -->
@@ -1265,12 +1466,12 @@
 
         <div class="f-divider"></div>
 
-        <label class="f-label"><span class="ko-inline">Pre-After Party 참석 의향이 있으신가요?</span><span class="en-inline">Will you be interested in a Pre-After party?</span></label>
+        <label class="f-label"><span class="ko-inline">Pre-Wedding Party 참석 의향이 있으신가요?</span><span class="en-inline">Would you be interested in a Pre-Wedding party?</span></label>
         <p class="f-note">
-          <span class="ko-inline">결혼식이 가족 중심으로 진행되는 만큼, 저희와 함께해 주시는 친구들을 위해 작은 모임을 따로 마련하려고 합니다.<br>
+          <span class="ko-inline">결혼식은 가족 중심으로 진행되는 만큼, 저희와 함께해 주시는 친구들을 위해 작은 모임을 따로 마련하려고 합니다.<br>
             <br>해외에서 혼자 오시는 분들, 한국 결혼식이 궁금하신 분들, 또는 새로운 사람들과 만나고 싶은 분들 모두 편하게 어울리며 서로를 알아가고, 한국 결혼식에 대해서도 조금씩 알아갈 수 있는 즐거운 시간이 되었으면 합니다.</span>
-          <span class="en-inline">Since the wedding ceremony will be more of a family occasion, we wanted to organize a little get-together for our friends who are joining us on our special day.<br>
-            <br>Whether you're coming from abroad on your own, curious about Korean wedding traditions, or simply looking to meet new people, we'd love to bring everyone together for a relaxed time to connect, learn a little about Korean weddings, and get to know one another.</span>
+          <span class="en-inline">With our wedding ceremony being a more traditional, family-focused celebration, we thought it would be lovely to create a space for our friends to come together, celebrate with us, and make some memories of their own. After all, we'd love to spend some quality time with everyone who's travelled near and far to celebrate with us!<br>
+            <br>Whether you're traveling from abroad on your own, curious about Korean wedding traditions, or simply looking to meet new people, we'd love to bring everyone together for a relaxed gathering where we can connect, learn a little about Korean weddings, get to know one another, and, most importantly, have fun!.</span>
         </p>
         <input type="hidden" name="pre_after_party" id="preAfterValue">
         <div class="f-toggle" id="preAfterToggle">
@@ -1319,7 +1520,7 @@
 
         <div class="f-divider"></div>
 
-        <label class="f-label"><span class="ko-inline">전달사항</span><span class="en-inline">Anything you'd like to share?</span>
+        <label class="f-label"><span class="ko-inline">전달사항</span><span class="en-inline">Anything you'd like to let us know?</span>
           <span class="f-optional">(<span class="ko-inline">선택</span><span class="en-inline">optional</span>)</span></label>
         <textarea name="전달사항" class="f-input f-textarea" rows="3"></textarea>
 
@@ -1363,8 +1564,8 @@
 <script>
 (function(){
   /* ======= CONFIG — 여기 값들만 바꿔서 쓰시면 됩니다 ======= */
-  var WEDDING_DATE_KST   = '2027-12-18';                 // 예식일 (KST 날짜, YYYY-MM-DD)
-  var CEREMONY_ISO       = '2027-12-18T17:30:00+09:00';  // 예식 정확한 시각(카운트다운 기준)
+  var WEDDING_DATE_KST   = '2026-12-18';                 // 예식일 (KST 날짜, YYYY-MM-DD)
+  var CEREMONY_ISO       = '2026-12-18T17:30:00+09:00';  // 예식 정확한 시각(카운트다운 기준)
   var GUEST_ALBUM_URL    = 'https://photos.app.goo.gl/zZSwK7CMG2rqZPuj8';  // TODO: 구글포토 공유앨범 링크를 여기에 붙여넣으세요
 
 
@@ -1489,6 +1690,30 @@
     }catch(e){}
   }
 
+    /* ======= CONTACT: 이름을 누르면 ID 말풍선 열기 ======= */
+  (function(){
+    var btns = document.querySelectorAll('.contact-link[data-pop]');
+    function closeAll(){
+      btns.forEach(function(b){
+        b.setAttribute('aria-expanded','false');
+        var p = document.getElementById(b.getAttribute('data-pop'));
+        if(p) p.hidden = true;
+      });
+    }
+    btns.forEach(function(b){
+      b.addEventListener('click', function(e){
+        e.stopPropagation();
+        var p = document.getElementById(b.getAttribute('data-pop'));
+        var willOpen = p.hidden;
+        closeAll();
+        if(willOpen){ p.hidden = false; b.setAttribute('aria-expanded','true'); }
+      });
+    });
+    document.addEventListener('click', function(e){
+      if(!e.target.closest('.contact-pop')) closeAll();   // 말풍선 바깥을 누르면 닫힘
+    });
+    document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeAll(); });
+  })();
   
   /* ======= GALLERY: 사진 더보기 · 확대 보기(라이트박스) ======= */
   var galleryMoreBtn = document.getElementById('galleryMoreBtn');
@@ -1611,23 +1836,6 @@
         submitBtn.disabled = false;
       });
     });
-  }
-
-  function buildForm(){
-    if(formBuilt) return;
-    if(GOOGLE_FORM_URL){
-      var iframe = document.createElement('iframe');
-      iframe.className='form-frame'; iframe.src = GOOGLE_FORM_URL; iframe.loading='lazy';
-      formWrap.appendChild(iframe);
-    } else {
-      var box = document.createElement('div');
-      box.className='form-fallback';
-      box.innerHTML =
-        '<span class="ko-inline">RSVP 구글폼 링크가 아직 연결되지 않았어요.<br>폼을 만드신 후 코드 상단 GOOGLE_FORM_URL 값에 붙여넣어 주세요.</span>'+
-        '<span class="en-inline">The RSVP Google Form isn\'t connected yet.<br>Once it\'s ready, add the link to GOOGLE_FORM_URL in the code.</span>';
-      formWrap.appendChild(box);
-    }
-    formBuilt = true;
   }
 
   window.openModal = function(showTeaser){
@@ -1804,6 +2012,53 @@
   /* 언어가 바뀔 때마다(본문 class 변화) 다시 적용 */
   new MutationObserver(applyFormLang).observe(document.body, {attributes:true, attributeFilter:['class']});
 
+    /* ======= NOTICE: 카드 넘기기 · 안내 오버레이 ======= */
+    window.openInfo  = function(){ document.getElementById('infoOverlay').classList.add('show'); };
+    window.closeInfo = function(){ document.getElementById('infoOverlay').classList.remove('show'); };
+    window.contactHarin = function(){            // 오버레이를 닫고 Contact로 이동해 하린 말풍선 열기
+      closeInfo();
+      var c = document.getElementById('contact');
+      if(c) c.scrollIntoView({behavior:'smooth', block:'center'});
+      setTimeout(function(){
+        var b = document.querySelector('.contact-link[data-pop="popHarin"]');
+        if(b) b.click();
+      }, 700);
+    };
+    document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeInfo(); });
+
+    (function(){
+      var nc = document.getElementById('noticeCarousel'); if(!nc) return;
+      var track = nc.querySelector('.nc-track'), prev = nc.querySelector('.prev'), next = nc.querySelector('.next');
+      var idx = 0, ticking = false;
+
+      function slides(){   // 현재 언어에서 보이는 카드만 (한글에서는 영문 전용 카드 제외)
+        return [].slice.call(track.children).filter(function(s){ return s.offsetWidth > 0; });
+      }
+      function current(list){
+        var mid = track.scrollLeft + track.clientWidth/2, best = 0, bd = 1e9;
+        list.forEach(function(s,i){ var d = Math.abs(s.offsetLeft + s.offsetWidth/2 - mid); if(d < bd){ bd = d; best = i; } });
+        return best;
+      }
+      function render(){
+        var list = slides(); idx = current(list);
+        prev.classList.toggle('off', idx <= 0);
+        next.classList.toggle('off', idx >= list.length - 1);
+      }
+      function go(i){
+        var list = slides(); var s = list[Math.max(0, Math.min(list.length - 1, i))];
+        if(s) track.scrollTo({left: s.offsetLeft - (track.clientWidth - s.offsetWidth)/2, behavior:'smooth'});
+      }
+      track.addEventListener('scroll', function(){
+        if(!ticking){ ticking = true; requestAnimationFrame(function(){ ticking = false; render(); }); }
+      }, {passive:true});
+      prev.addEventListener('click', function(){ go(idx - 1); });
+      next.addEventListener('click', function(){ go(idx + 1); });
+      window.addEventListener('resize', render);
+      window.addEventListener('load', render);
+      new MutationObserver(function(){ track.scrollLeft = 0; render(); })   // 언어를 바꾸면 처음 카드로
+        .observe(document.body, {attributes:true, attributeFilter:['class']});
+      render();
+    })();
 
   /* ======= 초기화 — 저장된 언어 적용 (반드시 맨 마지막에 실행) ======= */
   (function initLang(){
@@ -1815,6 +2070,8 @@
       setLang('en');
     }
   })();
+  
+})(); 
 </script>
 
 <script>
