@@ -466,15 +466,8 @@
   }
 
   /* =====================================================================
-     14. 다크 모드 · 작은 화면
+     14. 작은 화면
      ===================================================================== */
-  @media (prefers-color-scheme: dark){
-    :root:not([data-theme="light"]){
-      --bg:#1C1B18; --ink:#F1EFE8; --ink-soft:#B7B4A8; --line:#38362F; --accent-soft:#2A2E27;
-    }
-    body:not([data-theme="light"]) .map-btn{background:#26241f;}
-    body:not([data-theme="light"]) .modal-sheet{background:#232119;}
-  }
   @media (max-width:360px){
     .pad{padding:72px 22px;}
     .pad-sm{padding:48px 22px;}
@@ -542,16 +535,10 @@
   .contact-copy.copied{color:var(--gold);}
   .contact-copy.copied .i-copy{display:none;}
   .contact-copy.copied .i-check{display:block;}
-  @media (prefers-color-scheme: dark){
-    :root:not([data-theme="light"]) .contact-pop,
-    :root:not([data-theme="light"]) .contact-pop::before{background:#232119;}
-  }
+
   
   /* NOTICE  */
   .notice{padding-left:0; padding-right:0; --n-card:#F4F2EA; --n-ill:#8E8B7C;}
-  @media (prefers-color-scheme: dark){
-    :root:not([data-theme="light"]) .notice{--n-card:#262520; --n-ill:#A9A596;}
-  }
   .nc{position:relative;}
   .nc-track{position:relative; display:flex; gap:14px; padding:20px 8%; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; -webkit-overflow-scrolling:touch;}
   .nc-track::-webkit-scrollbar{display:none;}
