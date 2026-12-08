@@ -293,11 +293,25 @@
   .gallery-more.hidden{display:none;}
   @keyframes moreBounce{0%,100%{transform:translateY(0);}50%{transform:translateY(4px);}}
 
-  .lightbox{position:fixed; inset:0; background:rgba(10,10,10,.92); z-index:900; display:none; align-items:center; justify-content:center; padding:24px;}
+  .lightbox{position:fixed; inset:0; background:rgba(10,10,10,.92); z-index:900; display:none; align-items:center; justify-content:center; padding:24px; touch-action:none; overscroll-behavior:contain;}
   .lightbox.show{display:flex;}
-  .lightbox img{max-height:82vh; border-radius:2px;}
+  .lightbox img{max-height:82vh; border-radius:2px; transition:opacity .25s ease; user-select:none; -webkit-user-drag:none;}
   .lightbox-close{position:absolute; top:calc(env(safe-area-inset-top,0px) + 18px); right:20px; color:#fff; font-size:28px; background:none; border:none; cursor:pointer; line-height:1;}
-
+  .lightbox-count{position:absolute; top:calc(env(safe-area-inset-top,0px) + 24px); left:50%; transform:translateX(-50%); color:rgba(255,255,255,.8); font-size:13px; letter-spacing:.1em; font-variant-numeric:tabular-nums;}
+  .lightbox-nav{
+    position:absolute; top:50%; transform:translateY(-50%);
+    width:42px; height:42px; padding:0; border-radius:50%;
+    background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.28);
+    backdrop-filter:blur(4px); -webkit-backdrop-filter:blur(4px);
+    color:#fff; cursor:pointer; display:flex; align-items:center; justify-content:center;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .lightbox-nav svg{width:20px; height:20px;}
+  .lightbox-nav:active{background:rgba(255,255,255,.28);}
+  .lightbox-prev{left:12px;}
+  .lightbox-next{right:12px;}
+  html.lb-open, body.lb-open{overflow:hidden;}   /* 뷰어가 열려 있는 동안 뒤 페이지 스크롤 잠금 */
+  
   /* =====================================================================
      7. SAVE THE DATE — 날짜 · 달력 · 카운트다운
      ===================================================================== */
@@ -909,8 +923,8 @@
         <div class="g-item g-extra"><img src="assets/0602_9-1.jpg" data-full="assets/0602_9-1.jpg" loading="lazy" alt="Self-9"></div>
         <div class="g-item g-extra"><img src="assets/0602_10-1.jpg" data-full="assets/0602_10-1.jpg" loading="lazy" alt="Self-10"></div>
         <div class="g-item g-extra"><img src="assets/0602_14-1.jpg" data-full="assets/0602_14-1.jpg" loading="lazy" alt="Self-14"></div>
-        <div class="g-item g-extra"><img src="assets/0602_20-1.jpeg" data-full="assets/0602_20-1.jpg" loading="lazy" alt="Self-20"></div>
-        <div class="g-item g-extra"><img src="assets/0602_26-1.jpeg" data-full="assets/0602_26-1.jpg" loading="lazy" alt="Self-26"></div>
+        <div class="g-item g-extra"><img src="assets/0602_20-1.jpg" data-full="assets/0602_20-1.jpg" loading="lazy" alt="Self-20"></div>
+        <div class="g-item g-extra"><img src="assets/0602_26-1.jpg" data-full="assets/0602_26-1.jpg" loading="lazy" alt="Self-26"></div>
       </div>
       <div class="gallery-fade" id="galleryFade"></div>
     </div>
@@ -923,8 +937,15 @@
     </button>
   </section>
   <div class="lightbox" id="lightbox">
-    <button class="lightbox-close" onclick="closeLightbox()">×</button>
+    <div class="lightbox-count" id="lbCount"></div>
+    <button class="lightbox-close" onclick="closeLightbox()" aria-label="닫기">×</button>
+    <button class="lightbox-nav lightbox-prev" id="lbPrev" aria-label="이전 사진">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 5 8 12 15 19"></polyline></svg>
+    </button>
     <img id="lightboxImg" src="" alt="">
+    <button class="lightbox-nav lightbox-next" id="lbNext" aria-label="다음 사진">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 5 16 12 9 19"></polyline></svg>
+    </button>
   </div>
 
   <!-- ============ SAVE THE DATE (달력 + 카운트다운) ============ -->
@@ -1551,8 +1572,8 @@
 <script>
 (function(){
   /* ======= CONFIG — 여기 값들만 바꿔서 쓰시면 됩니다 ======= */
-  var WEDDING_DATE_KST   = '2026-12-18';                 // 예식일 (KST 날짜, YYYY-MM-DD)
-  var CEREMONY_ISO       = '2026-12-18T17:30:00+09:00';  // 예식 정확한 시각(카운트다운 기준)
+  var WEDDING_DATE_KST   = '2027-12-18';                 // 예식일 (KST 날짜, YYYY-MM-DD)
+  var CEREMONY_ISO       = '2027-12-18T17:30:00+09:00';  // 예식 정확한 시각(카운트다운 기준)
   var GUEST_ALBUM_URL    = 'https://photos.app.goo.gl/zZSwK7CMG2rqZPuj8';  // TODO: 구글포토 공유앨범 링크를 여기에 붙여넣으세요
 
 
@@ -1713,19 +1734,78 @@
     });
   }
 
-  function openLightbox(src){
-    document.getElementById('lightboxImg').src = src;
-    document.getElementById('lightbox').classList.add('show');
+  /* 확대 보기(라이트박스): 좌우 화살표 · 스와이프 · 키보드 */
+  var lbImgs = Array.prototype.slice.call(document.querySelectorAll('#galleryGrid .g-item img'));
+  var lbSrcs = lbImgs.map(function(im){ return im.getAttribute('data-full') || im.src; });
+  var lightbox = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lightboxImg');
+  var lbCount = document.getElementById('lbCount');
+  var lbIdx = 0, lbToken = 0;
+  
+  function lbPreload(i){                       // 앞뒤 사진을 미리 불러놔서 넘길 때 빈 화면이 안 뜨게
+    var n = lbSrcs.length;
+    var im = new Image();
+    im.src = lbSrcs[((i % n) + n) % n];
+  }
+  function lbShow(i, instant){
+    var n = lbSrcs.length;
+    lbIdx = ((i % n) + n) % n;                 // 끝에서 다음 = 처음 (순환)
+    lbCount.textContent = (lbIdx + 1) + ' / ' + n;
+    var token = ++lbToken;                     // 연타해도 마지막 사진만 보이게
+    var target = lbSrcs[lbIdx];
+    function swap(){
+      if(token !== lbToken) return;
+      lbImg.src = target;
+      lbImg.style.opacity = 1;
+      lbPreload(lbIdx + 1);
+      lbPreload(lbIdx - 1);
+    }
+    if(instant){ swap(); return; }
+    lbImg.style.opacity = 0;                   // 살짝 페이드아웃 → 사진 교체 → 페이드인
+    var pending = 2;
+    function step(){ if(--pending === 0) swap(); }
+    setTimeout(step, 160);
+    var pre = new Image();
+    pre.onload = pre.onerror = step;
+    pre.src = target;
+  }
+  
+  function openLightbox(i){
+    lightbox.classList.add('show');
+    document.documentElement.classList.add('lb-open');
+    document.body.classList.add('lb-open');
+    lbShow(i, true);
   }
   window.closeLightbox = function(){
-    document.getElementById('lightbox').classList.remove('show');
+    lightbox.classList.remove('show');
+    document.documentElement.classList.remove('lb-open');
+    document.body.classList.remove('lb-open');
   };
-  document.querySelectorAll('#galleryGrid .g-item img').forEach(function(img){
-    img.addEventListener('click', function(){
-      openLightbox(this.getAttribute('data-full') || this.src);
-    });
+  
+  lbImgs.forEach(function(img, i){
+    img.addEventListener('click', function(){ openLightbox(i); });
   });
-
+  document.getElementById('lbPrev').addEventListener('click', function(e){ e.stopPropagation(); lbShow(lbIdx - 1); });
+  document.getElementById('lbNext').addEventListener('click', function(e){ e.stopPropagation(); lbShow(lbIdx + 1); });
+  lightbox.addEventListener('click', function(e){ if(e.target === lightbox) closeLightbox(); });   // 어두운 바깥을 탭하면 닫기
+  
+  document.addEventListener('keydown', function(e){
+    if(!lightbox.classList.contains('show')) return;
+    if(e.key === 'ArrowLeft') lbShow(lbIdx - 1);
+    else if(e.key === 'ArrowRight') lbShow(lbIdx + 1);
+    else if(e.key === 'Escape') closeLightbox();
+  });
+  
+  var lbX0 = 0, lbY0 = 0;                      // 스와이프
+  lightbox.addEventListener('touchstart', function(e){
+    var t = e.changedTouches[0]; lbX0 = t.clientX; lbY0 = t.clientY;
+  }, {passive:true});
+  lightbox.addEventListener('touchend', function(e){
+    var t = e.changedTouches[0], dx = t.clientX - lbX0, dy = t.clientY - lbY0;
+    if(Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.2){
+      lbShow(lbIdx + (dx < 0 ? 1 : -1));
+    }
+  }, {passive:true});
 
   /* ======= SAVE THE DATE: 달력 · 카운트다운 ======= */
   var DOW_KO = ['일','월','화','수','목','금','토'];
