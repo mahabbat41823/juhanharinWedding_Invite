@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://juhanharinwedding.netlify.app/">
+<meta property="og:url" content="https://mahabbat41823.github.io/juhanharinWedding_Invite/">
 <meta property="og:site_name" content="Juhan & Harin's Wedding Invitation">
 <meta property="og:title" content="Juhan & Harin's Wedding Invitation">
-<meta property="og:description" content="18th December 2027, 5:30 PM · The Chapel at Nonhyeon · 6F, La Forêt Hall">
-<meta property="og:image" content="assets/BOM00122-1.jpg">
+<meta property="og:description" content="18th December 2027, 5:30 PM · The Chapel at Nonhyeon">
+<meta property="og:image" content="https://mahabbat41823.github.io/juhanharinWedding_Invite/assets/BOM00122-1.jpg">
   
 <title>이주한 · 오하린 결혼합니다</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -168,10 +168,13 @@
     font-size:30px; font-weight:500; letter-spacing:.02em;
     margin-bottom:12px; text-shadow:0 2px 14px rgba(0,0,0,.35);
   }
-  body.lang-en .cover-names{font-style:italic;}
+  body.lang-en .cover-names{font-style:italic; font-size:34px;}
   .cover-date{
     font-size:13px; letter-spacing:.08em; color:rgba(255,255,255,.85);
     text-shadow:0 2px 10px rgba(0,0,0,.3);
+  }
+  body.lang-en .cover-date{
+    font-size:17px; font-weight:700; letter-spacing:.04em; color:#fff;
   }
 
   /* 슬라이드 위 문구 + 점 */
@@ -185,6 +188,7 @@
     margin:0; text-shadow:0 2px 14px rgba(0,0,0,.35); min-height:66px;
     transition:opacity .6s ease;
   }
+  body.lang-en .hero-caption p{font-size:25px;}   /* 한글은 22px 그대로 */
   .hero-dots{display:flex; gap:6px; justify-content:center; margin-top:16px;}
   .hero-dots span{
     width:4px; height:4px; border-radius:50%; background:rgba(255,255,255,.45);
@@ -1905,6 +1909,8 @@
     });
   }
 
+  var RSVP_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSeRieeUU8oG0T_6YE8iVJ2-y_CpMxwHHMSrpk_PwxUMnEab3A/viewform?usp=publish-editor'
+    
   window.openModal = function(showTeaser){
     if(isDdayOrAfter){
       modalTitle.textContent = (currentLang==='ko') ? '오늘, 저희 결혼식입니다' : "It's the big day!";
@@ -1915,9 +1921,7 @@
       modalDesc.textContent = '';
       bodyRsvp.style.display='none'; bodyDday.style.display='none'; document.getElementById('modalBodyTeaser').style.display='block';
     } else {
-      modalTitle.textContent = (currentLang==='ko') ? '참석 여부 알려주세요' : 'Will you join us?';
-      modalDesc.textContent = (currentLang==='ko') ? '아래 양식에 참석 여부와 인원을 남겨주시면 감사하겠습니다.' : 'Please let us know if you’ll be joining us and how many are coming';
-      bodyRsvp.style.display='block'; bodyDday.style.display='none'; document.getElementById('modalBodyTeaser').style.display='none';
+     window.open(RSVP_FORM_URL, '_blank');
     }
     backdrop.classList.add('show');
   };
