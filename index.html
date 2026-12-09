@@ -224,6 +224,14 @@
   .family-line .fam-own{font-size:22px; font-weight:600; color:var(--ink);}
   body.lang-en .family-line{font-size:18px; gap:5px;}
   body.lang-en .family-line .fam-own{font-size:18px;}
+  @media (max-width:480px){
+    body.lang-en .family-line{
+      flex-direction:column;
+      align-items:center;
+      gap:2px;
+      text-align:center;
+    }
+  }
 
   /* =====================================================================
      5. WEDDING REGISTRY — 안내 문구 + 계좌번호 오버레이
@@ -375,7 +383,7 @@
   /* =====================================================================
      10. RSVP — 참석 여부 (봉투 그림 + 버튼)
      ===================================================================== */
-  .teaser-envelope{position:relative; width:300px; margin:0 auto 10px; isolation:isolate;}
+  .teaser-envelope{position:relative; width:100%; max-width:300px; margin:0 auto 10px; isolation:isolate;}
   .teaser-card{
     position:relative; z-index:2; width:72%; margin:0 auto; background:#fdfcf9; border-radius:3px;
     padding:26px 10px 40px; text-align:center; box-shadow:0 14px 28px rgba(20,20,20,.2);
@@ -391,10 +399,10 @@
   .teaser-names.ko-inline, .teaser-date.ko-inline, .teaser-venue.ko-inline{display:block;}
   body.lang-en .teaser-names.ko-inline, body.lang-en .teaser-date.ko-inline, body.lang-en .teaser-venue.ko-inline{display:none;}
   body.lang-en .teaser-names.en-inline, body.lang-en .teaser-date.en-inline, body.lang-en .teaser-venue.en-inline{display:block;}
-
-  .rsvp-envelope{position:relative; width:200px; margin:0 auto 28px;}
+  
+  .rsvp-envelope{position:relative; width:180px; margin:0 auto 28px;}
   .rsvp-card-behind{
-    position:absolute; top:-14px; right:-16px; width:170px; height:112px;
+    position:absolute; top:-14px; right:-8px; width:150px; height:112px;
     background:var(--bg); border:1px solid var(--line); border-radius:4px;
     transform:rotate(4deg); box-shadow:0 6px 16px rgba(20,20,20,.08);
   }
@@ -481,6 +489,9 @@
     position:fixed; right:16px; bottom:calc(env(safe-area-inset-bottom,0px) + 18px); z-index:400;
     background:var(--ink); color:#fff; border:none; border-radius:999px; padding:12px 20px;
     font-size:12.5px; box-shadow:0 6px 18px rgba(20,20,20,.22); cursor:pointer;
+  }
+  .float-reopen, .float-reopen span{
+    font-family:var(--font-en);
   }
 
   /* =====================================================================
@@ -739,12 +750,12 @@
       <p>더없이 감사하겠습니다.</p>
     </div>
     <div class="en-block">
-      <p>Two people who walked different paths</p>
-      <p>are now choosing to write one story together.</p>
-      <p>What we've learned along the way</p>
-      <p>is that love never rushes, and yet it never stops.</p>
-      <p style="margin-top:20px">We would be honored to have you join us</p>
-      <p>as we begin this new road, with your blessing.</p>
+      <p style="margin-bottom:20px">We’re officially taking ourselves off the market.</p>
+      <p>Now that "we" feels better than "me",</p>
+      <p>we're starting our next chapter.</p>
+      <p style="margin-bottom:20px">Please join us to celebrate, eat,</p>
+      <p>and toast to our new beginning!</p>
+
     </div>
   </section>
 
@@ -1144,7 +1155,7 @@
   </div>
     <p class="desc ko-block">참석 가능 여부를 미리 알려주시면 감사하겠습니다.</p>
     <p class="desc en-block">Please let us know if you are attending!</p>
-    <button type="button" class="btn-primary" onclick="openModal()">
+    <button type="button" class="btn-primary" onclick="openModal(True)">
       <span class="ko-inline">참석 의사 전달하기</span><span class="en-inline">R.S.V.P</span>
     </button>
   </section>
@@ -1391,7 +1402,7 @@
 </div>
 
 <!-- Floating reopen button -->
-<button type="button" class="float-reopen" id="floatReopen" onclick="openModal()" style="display:none">
+<button type="button" class="float-reopen" id="floatReopen" onclick="openModal(True)" style="display:none">
   <span id="floatReopenLabel">RSVP</span>
 </button>
 
@@ -1939,6 +1950,7 @@
     if(isDdayOrAfter) lbl.textContent = (currentLang==='ko') ? '예식 안내' : 'Ceremony Info';
     else lbl.textContent = 'RSVP';
   }
+  
 
   /* 오프닝이 끝나면 세션당 한 번만 자동으로 열림 (이미 닫은 적 있으면 플로팅 버튼만 표시) */
   var alreadyShown = false;
