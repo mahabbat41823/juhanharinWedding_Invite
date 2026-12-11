@@ -346,6 +346,12 @@
   .cd-num{font-size:32px; font-family:'Noto Serif KR', serif; color:var(--gold); font-variant-numeric:tabular-nums; line-height:1;}
   .cd-label{font-size:10.5px; font-family:'Noto Serif KR', serif; letter-spacing:.1em; color:var(--ink-soft); margin-top:8px;}
   .cd-colon{font-size:26px; font-family:'Noto Serif KR', serif; color:var(--line); align-self:flex-start; margin-top:2px;}
+  .notice-box{max-width:380px; margin:44px auto 0; padding:20px 22px; border:1px solid rgba(201,169,97,.4); background:rgba(201,169,97,.08); border-radius:12px;}
+  .notice-box p{margin:0;}
+  .notice-box .notice-title{font-size:14px; font-weight:600; color:var(--ink); letter-spacing:.06em; margin-bottom:8px;}
+  .notice-box .notice-text{font-size:13.5px; line-height:1.8; color:var(--ink-soft); word-break:keep-all; text-wrap:balance;}
+  body.lang-en .notice-box .notice-title{font-size:19px; font-style:italic; letter-spacing:.02em;}
+  body.lang-en .notice-box .notice-text{font-size:17px; line-height:1.6;}
 
   /* =====================================================================
      8. LOCATION — 오시는 길 (주소 · 카카오맵 · 지도 앱 버튼 · 교통편)
@@ -973,6 +979,13 @@
       <div class="cd-unit"><div class="cd-num" id="cdM">00</div><div class="cd-label">MIN</div></div>
       <div class="cd-colon">:</div>
       <div class="cd-unit"><div class="cd-num" id="cdS">00</div><div class="cd-label">SEC</div></div>
+    </div>
+    
+    <div class="notice-box">
+      <p class="notice-title ko-block">예식장 안내</p>
+      <p class="notice-title en-block">Notice</p>
+      <p class="notice-text ko-block">예식장 공간이 협소하여 자리를 찾기 어려울 수 있습니다. 여유 있게 일찍 도착해 주시면 감사하겠습니다.</p>
+      <p class="notice-text en-block">The venue is quite small, so finding a seat may be difficult. We kindly ask that you arrive a little early.</p>
     </div>
   </section>
 
